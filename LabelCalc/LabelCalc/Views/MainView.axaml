@@ -1,0 +1,152 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:LabelCalc.ViewModels"
+             xmlns:ex="using:LabelCalc.Extensions"
+             xmlns:models="clr-namespace:LabelCalc.Models"
+             xmlns:controls="clr-namespace:LabelCalc.Controls"
+             mc:Ignorable="d" d:DesignWidth="480" d:DesignHeight="1067"
+             x:Class="LabelCalc.Views.MainView"
+             x:DataType="vm:MainViewModel">
+    <Design.DataContext>
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <Grid x:Name="RootGrid"
+          RowDefinitions="Auto,*">
+        <Grid x:Name="SettingsGrid"
+              RowDefinitions="*,*,*,*,*,*,*,*,*,*"
+              ColumnDefinitions="Auto,*"
+              Margin="10">
+            <Label Grid.Row="0" Grid.Column="0"
+                   VerticalAlignment="Center">
+                Левый отступ (мм):
+            </Label>
+            <NumericUpDown Grid.Row="0" Grid.Column="1"
+                           ShowButtonSpinner="False"
+                           HorizontalAlignment="Stretch"
+                           Margin="4, 2, 0 , 2" 
+                           ex:SelectionExtensions.SelectAllOnFocus="True"
+                           Value="{Binding LeftMargin}"/>
+            
+            <Label Grid.Row="1" Grid.Column="0"
+                   VerticalAlignment="Center">
+                Правый отступ (мм):
+            </Label>
+            <NumericUpDown Grid.Row="1" Grid.Column="1"
+                           ShowButtonSpinner="False"
+                           HorizontalAlignment="Stretch"
+                           Margin="4, 2, 0 , 2"
+                           ex:SelectionExtensions.SelectAllOnFocus="True"
+                           Value="{Binding RightMargin}"/>
+            
+            <Label Grid.Row="2" Grid.Column="0"
+                   VerticalAlignment="Center">
+                Мин. зазор ручьёв (мм):
+            </Label>
+            <NumericUpDown Grid.Row="2" Grid.Column="1"
+                           ShowButtonSpinner="False"
+                           HorizontalAlignment="Stretch"
+                           Margin="4, 2, 0 , 2"
+                           ex:SelectionExtensions.SelectAllOnFocus="True"
+                           Value="{Binding MinLanesGap}"/>
+            
+            <Label Grid.Row="3" Grid.Column="0"
+                   VerticalAlignment="Center">
+                Мин. зазор рядов (мм):
+            </Label>
+            <NumericUpDown Grid.Row="3" Grid.Column="1"
+                           ShowButtonSpinner="False"
+                           HorizontalAlignment="Stretch"
+                           Margin="4, 2, 0 , 2"
+                           ex:SelectionExtensions.SelectAllOnFocus="True"
+                           Value="{Binding MinRowsGap}"/>
+
+            <Label Grid.Row="4" Grid.Column="0"
+                   VerticalAlignment="Center">
+                Ширина рулона:
+            </Label>
+            <ComboBox Grid.Row="4" Grid.Column="1"
+                      HorizontalAlignment="Stretch"
+                      Margin="4, 2, 0 , 2"
+                      ItemsSource="{Binding Rolls}"
+                      SelectedIndex="{Binding SelectedRollIndex}">
+               <ComboBox.ItemTemplate>
+                   <DataTemplate DataType="models:Roll">
+                       <TextBlock>
+                           <Run Text="{Binding Width}"/>мм
+                       </TextBlock>
+                   </DataTemplate>
+               </ComboBox.ItemTemplate> 
+            </ComboBox>
+
+            <Label Grid.Row="5" Grid.Column="0"
+                   VerticalAlignment="Center">
+                Рапорт:
+            </Label>
+            <ComboBox Grid.Row="5" Grid.Column="1"
+                      HorizontalAlignment="Stretch"
+                      Margin="4, 2, 0 , 2"
+                      ItemsSource="{Binding Gears}"
+                      SelectedIndex="{Binding SelectedGearIndex}">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate DataType="models:Gear">
+                        <TextBlock FontSize="10" FontWeight="SemiLight" >
+                            <Run FontSize="14" FontWeight="SemiBold" Text="{Binding Name}"/>
+                            (<Run Text="{Binding Size}"/>мм)
+                        </TextBlock>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <Label Grid.Row="6"
+                   Grid.Column="0"
+                   VerticalAlignment="Center">
+                Ширина этикетки (мм):
+            </Label>
+            <NumericUpDown Grid.Row="6" Grid.Column="1"
+                           ShowButtonSpinner="False"
+                           Margin="4, 2, 0 , 2"
+                           ex:SelectionExtensions.SelectAllOnFocus="True"
+                           Value="{Binding LabelWidth}"/>
+
+            <Label Grid.Row="7" Grid.Column="0"
+                   VerticalAlignment="Center">
+                Высота этикетки (мм):
+            </Label>
+            <NumericUpDown Grid.Row="7" Grid.Column="1"
+                           ShowButtonSpinner="False"
+                           Margin="4, 2, 0 , 2"
+                           ex:SelectionExtensions.SelectAllOnFocus="True"
+                           Value="{Binding LabelHeight}"/>
+
+            <Label Grid.Row="8" Grid.Column="0"
+                   VerticalAlignment="Center">
+                Этикетировочная сторона:
+            </Label>
+            <ComboBox Grid.Row="8" Grid.Column="1"
+                      HorizontalAlignment="Stretch"
+                      Margin="4, 2, 0 , 2"
+                      ItemsSource="{Binding LabelingSideValues}"
+                      SelectedItem="{Binding SelectedLabelingSide}">
+            </ComboBox>
+
+            <Button Grid.Row="9" Grid.Column="0"
+                    Grid.ColumnSpan="2"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Margin="0, 6, 0 ,0"
+                    Command="{Binding SelectOptimizedResultCommand}">
+                Оптимизировать
+            </Button>
+        </Grid>
+        <Viewbox Grid.Row="1" 
+                 Stretch="Uniform" 
+                 Tapped="InputElement_OnTapped">
+            <controls:ResultRendererControl HorizontalAlignment="Center"
+                                            VerticalAlignment="Top" 
+                                            CalcResult="{Binding CurrentResult, Mode=OneWay}"/>
+        </Viewbox>
+    </Grid>
+</UserControl>

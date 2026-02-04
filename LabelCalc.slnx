@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="LabelCalc/LabelCalc.Android/LabelCalc.Android.csproj" Id="85e78919-22ce-409d-825f-09ebe1faa52f">
+    <Deploy />
+  </Project>
+  <Project Path="LabelCalc/LabelCalc.Desktop/LabelCalc.Desktop.csproj" Id="78ae1575-289b-4bd5-8931-fc6da6316272" />
+  <Project Path="LabelCalc/LabelCalc/LabelCalc.csproj" Id="16dc2942-b043-47c3-8d42-83f92c01a4a1" />
+</Solution>
